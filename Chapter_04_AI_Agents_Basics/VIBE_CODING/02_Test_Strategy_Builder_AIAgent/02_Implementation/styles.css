@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; padding: 32px; background: #fff; }
+main { width: 100%; max-width: 1180px; margin: 0 auto; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 28px; }
+.main-panel, .settings-panel { border: 2px solid #111; border-radius: 18px; background: #fff; }
+.main-panel { min-height: 660px; padding: 34px 58px; }
+.settings-panel { padding: 34px 32px; }
+h2 { margin: 0 0 24px; text-align: center; font-size: 25px; }
+.reply-card { min-height: 420px; margin: 0 auto 26px; border: 2px solid #111; border-radius: 18px; display: grid; place-items: center; overflow: hidden; }
+#empty-state { font-size: 24px; }
+#result { width: 100%; height: 420px; padding: 18px 20px; overflow: auto; display: block; }
+#result[hidden] { display: none; }
+#issue-title { margin: 0 0 10px; font-size: 16px; }
+label { display: block; margin: 0 0 7px; font-size: 14px; font-weight: 700; }
+.row { display: flex; gap: 12px; }
+input { min-width: 0; flex: 1; height: 44px; padding: 10px 12px; border: 2px solid #111; border-radius: 8px; font: inherit; background: #fff; }
+button { height: 44px; padding: 0 20px; border: 2px solid #111; border-radius: 8px; background: #f0f3f7; color: #111; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+.secondary { width: 100%; margin-top: 14px; }
+.settings-card { border: 2px solid #111; border-radius: 16px; padding: 22px 26px; }
+.settings-card + .settings-card { margin-top: 24px; }
+.settings-card h3 { margin: 0 0 22px; text-align: center; font-size: 21px; }
+.settings-card input { width: 100%; margin: 0 0 12px; }
+.llm-card .provider { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.llm-card .provider input { width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+.status { min-height: 20px; margin: 12px 0 0; color: #596171; font-size: 13px; }
+.warning, .error { color: #a33b2d; }
+.error { padding: 10px 12px; border-radius: 8px; background: #fff1ef; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.55 "Cascadia Code", Consolas, monospace; }
+@media (max-width: 900px) {
+  body { padding: 18px 12px; }
+  .layout { grid-template-columns: 1fr; }
+  .main-panel { padding: 24px 20px; }
+  .settings-panel { padding: 24px 20px; }
+  .reply-card { min-height: 360px; }
+  #result { height: 360px; }
+}
+@media (max-width: 540px) { .row { flex-direction: column; } }

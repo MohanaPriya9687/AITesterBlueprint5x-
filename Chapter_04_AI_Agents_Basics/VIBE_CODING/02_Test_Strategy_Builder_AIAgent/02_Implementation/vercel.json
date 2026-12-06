@@ -1,0 +1,15 @@
+{
+  "builds": [
+    { "src": "api/index.js", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "styles.css", "use": "@vercel/static" },
+    { "src": "app.js", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/status", "dest": "/api/index.js" },
+    { "src": "/api/test/jira", "dest": "/api/index.js" },
+    { "src": "/api/test/llm", "dest": "/api/index.js" },
+    { "src": "/api/test-strategy", "dest": "/api/index.js" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}

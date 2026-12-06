@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09131c">
+    <meta name="description" content="Generate professional, Jira-traceable manual test cases.">
+    <title>Test Case Generator</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="page-title">
+        <header class="app-header">
+          <div class="brand-mark" aria-hidden="true">QA<span>AI</span></div>
+          <div class="heading-copy">
+            <p class="eyebrow">QUALITY ENGINEERING · JIRA</p>
+            <h1 id="page-title">Test Case Generator</h1>
+            <p class="subtitle">Turn verified requirements into clear, execution-ready manual test cases.</p>
+          </div>
+          <div id="ready-badge" class="ready-badge" role="status">
+            <span class="status-dot"></span>
+            <span id="ready-text">Checking</span>
+          </div>
+        </header>
+
+        <section class="output-panel" aria-label="Generated test cases">
+          <div class="output-toolbar">
+            <div class="output-label"><span class="sparkle" aria-hidden="true">✦</span> GENERATED TEST CASES</div>
+            <span id="output-state" class="output-state">Ready when you are</span>
+          </div>
+          <div id="output-content" class="output-content" aria-live="polite">
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">✓</div>
+              <h2>Your QA workspace is ready</h2>
+              <p>Enter a Jira issue key below to create a traceable manual test case specification.</p>
+              <div class="scope-chips" aria-label="Test case coverage">
+                <span>Requirement traceability</span>
+                <span>Positive &amp; negative cases</span>
+                <span>Review-ready Markdown</span>
+              </div>
+            </div>
+            <article id="results" class="markdown-body" hidden></article>
+          </div>
+        </section>
+
+        <form id="generator-form" class="generator-form">
+          <label for="issue-key">JIRA ISSUE KEY</label>
+          <div class="generator-row">
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">#</span>
+              <input id="issue-key" name="issueKey" value="AU-1" placeholder="e.g. AU-1" maxlength="60" autocomplete="off" required>
+            </div>
+            <button id="generate-button" type="submit">
+              <span>Test Case Generator</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="form-hint">Jira is read-only. Generated cases remain a draft for QA review.</p>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
+        </form>
+
+        <footer class="workspace-footer">
+          <span>Source-grounded output · Human review required</span>
+          <span id="provider-label">Provider: Groq</span>
+        </footer>
+      </section>
+
+      <aside class="settings" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <div>
+            <p class="eyebrow">CONFIGURATION</p>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <span id="settings-badge" class="settings-badge">Checking</span>
+        </header>
+
+        <section class="settings-card" aria-labelledby="jira-title">
+          <div class="card-heading">
+            <span class="card-icon jira-icon" aria-hidden="true">J</span>
+            <div>
+              <h3 id="jira-title">Jira Connection</h3>
+              <p>Read issue requirements securely</p>
+            </div>
+          </div>
+          <div class="connection-detail">
+            <span>Configuration</span>
+            <span id="jira-state" class="connection-state">Checking…</span>
+          </div>
+          <button id="test-jira-button" class="secondary-button" type="button">
+            <span class="button-pulse" aria-hidden="true"></span>Test Jira Connection
+          </button>
+        </section>
+
+        <section class="settings-card llm-card" aria-labelledby="llm-title">
+          <div class="card-heading">
+            <span class="card-icon llm-icon" aria-hidden="true">✧</span>
+            <div>
+              <h3 id="llm-title">LLM Configuration</h3>
+              <p>Choose your generation provider</p>
+            </div>
+          </div>
+          <fieldset class="provider-options">
+            <legend>AI model provider</legend>
+            <label class="provider-option" for="provider-groq">
+              <input id="provider-groq" type="radio" name="provider" value="groq" checked>
+              <span class="provider-radio" aria-hidden="true"></span>
+              <span class="provider-copy"><strong>Groq.com</strong><small>Cloud model · API key from environment</small></span>
+              <span id="groq-indicator" class="provider-indicator" aria-label="Status unknown"></span>
+            </label>
+            <label class="provider-option" for="provider-ollama">
+              <input id="provider-ollama" type="radio" name="provider" value="ollama">
+              <span class="provider-radio" aria-hidden="true"></span>
+              <span class="provider-copy"><strong>Ollama</strong><small>Local model · optional environment config</small></span>
+              <span id="ollama-indicator" class="provider-indicator" aria-label="Status unknown"></span>
+            </label>
+          </fieldset>
+          <div class="connection-detail model-detail">
+            <span>Model</span>
+            <span id="model-name">Loading…</span>
+          </div>
+          <button id="test-llm-button" class="secondary-button" type="button">
+            <span class="button-pulse" aria-hidden="true"></span>Test Groq Connection
+          </button>
+        </section>
+
+        <section class="security-note" aria-label="Credential security">
+          <span class="lock-icon" aria-hidden="true">▣</span>
+          <p><strong>Credentials stay private</strong><br>Jira and model keys are read from the workspace environment file on the server. They are never shown or saved in your browser.</p>
+        </section>
+
+        <div class="settings-footer">
+          <span class="footer-led"></span>
+          <span>TEST CASE GENERATOR</span>
+          <span class="settings-version">LOCAL · VERCEL</span>
+        </div>
+      </aside>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

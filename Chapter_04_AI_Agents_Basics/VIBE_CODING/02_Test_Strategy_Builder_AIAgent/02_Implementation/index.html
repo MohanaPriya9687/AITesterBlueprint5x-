@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Amazon Test Strategy Builder</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <div class="layout">
+        <section class="main-panel" aria-labelledby="main-title">
+          <h2 id="main-title">Main page</h2>
+          <article class="reply-card">
+            <div id="empty-state">Reply with Test Plan</div>
+            <div id="result" hidden>
+              <h3 id="issue-title"></h3>
+              <pre id="strategy"></pre>
+            </div>
+          </article>
+          <form id="strategy-form">
+            <label for="issue-key">Prompt (JIRA Ticket)</label>
+            <div class="row">
+              <input id="issue-key" name="issueKey" value="AU-1" maxlength="60" required>
+              <button id="submit" type="submit">Generate strategy</button>
+            </div>
+          </form>
+          <p id="status" class="status" role="status">Checking local configuration…</p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </section>
+        <aside class="settings-panel" aria-labelledby="settings-title">
+          <h2 id="settings-title">Settings</h2>
+          <section class="settings-card">
+            <h3>JIRA Connection</h3>
+            <label for="jira-email">Email</label>
+            <input id="jira-email" type="email" placeholder="Jira account email" autocomplete="username">
+            <label for="jira-url">Jira URL</label>
+            <input id="jira-url" type="url" placeholder="https://example.atlassian.net" autocomplete="url">
+            <label for="jira-token">Token</label>
+            <input id="jira-token" type="password" placeholder="Jira API token" autocomplete="current-password">
+            <button id="test-jira" class="secondary" type="button">Test Connection</button>
+          </section>
+          <section class="settings-card llm-card">
+            <h3>LLM Configuration</h3>
+            <label class="provider"><input type="radio" name="provider" value="ollama"> Ollama Connection</label>
+            <label class="provider"><input type="radio" name="provider" value="groq" checked> Groq.com (API Key)</label>
+            <input id="groq-key" type="password" placeholder="Groq API key" autocomplete="current-password">
+            <button id="test-llm" class="secondary" type="button">Test Groq.com</button>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

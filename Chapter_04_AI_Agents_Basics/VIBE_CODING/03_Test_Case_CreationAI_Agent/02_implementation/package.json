@@ -1,0 +1,12 @@
+{
+  "name": "ai5x-test-case-generator",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
