@@ -1,0 +1,248 @@
+{
+  "name": "08_FlakyTestcaseAIAgent",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Flaky Testcase Finder",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Build run 1",
+              "fieldType": "file"
+            },
+            {
+              "fieldLabel": "Build run 2",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -336,
+        -16
+      ],
+      "id": "335ac5e4-243c-4eb1-9c84-176c00cc2477",
+      "name": "On form submission",
+      "webhookId": "8c2808b5-1d0c-4ae3-bdc9-95acf2a11504"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You will get two builds \n\nBuild_run_1\nBuild_run_2",
+        "options": {
+          "systemMessage": "You will receive the two JSON files which contain the past test cases, build number 1 and build number 2. \nYour task is to give them the flaky test cases as a result. helpful assistant\n\n{\ntotal Tc: []\nflaky Tc : []\n\n}\ngive me the list of flaky Test cases, generate without\\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "20bacf06-4425-460e-861b-192afc583801",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        32,
+        176
+      ],
+      "id": "c672d973-adf9-4cfe-85c9-6ca8ad705c86",
+      "name": "Fetch the Jenkins Console details",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -160,
+        176
+      ],
+      "id": "a6eecadc-9dd8-4da1-ba93-70fcac7bfc6a",
+      "name": "Schedule Trigger",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        992,
+        0
+      ],
+      "id": "7543edc3-96cc-42c4-81a8-818bd476e25c",
+      "name": "Send a message",
+      "webhookId": "88ffd194-2ead-42b3-99cb-f1b89ab2aa33"
+    },
+    {
+      "parameters": {
+        "resource": "chat"
+      },
+      "type": "n8n-nodes-base.microsoftTeams",
+      "typeVersion": 2,
+      "position": [
+        992,
+        176
+      ],
+      "id": "76e21420-5932-47b0-a858-acc2ec30e5d6",
+      "name": "Create chat",
+      "webhookId": "789a8bb1-0648-42ee-956e-b8f24da1d7fd"
+    },
+    {
+      "parameters": {
+        "subject": "={{ $json.output }}",
+        "message": "FlakyTC",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        352
+      ],
+      "id": "818c966c-36cf-4e56-bc56-419b689acfc3",
+      "name": "Send a message1",
+      "webhookId": "9b976892-66b9-485f-ad13-e53416c9f57e"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        432,
+        224
+      ],
+      "id": "3aed187c-aa33-4993-aeb3-a3375979dbe3",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "topSeyV3cUU18TDc",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "318c1478-3de6-4ad7-834a-a567b07ff5ee",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch the Jenkins Console details": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch the Jenkins Console details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create chat",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1238a489-bc76-436f-a89f-16019a05fbbb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "134364268354ae7c891938cfb22a0405704facc748d1e9749eec2cbbfcfe2aca"
+  },
+  "nodeGroups": [],
+  "id": "190PH6qeYAiU4E3P",
+  "tags": []
+}
