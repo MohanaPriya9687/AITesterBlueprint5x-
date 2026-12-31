@@ -11,7 +11,7 @@ AI Tester Blueprint is a collection of learning materials and practical examples
 - `Chapter_04_AI_Agents_Basics/` - AI-agent concepts and VIBE coding examples for intelligent test planning and test-strategy building.
 - `Chapter_05_AI_Agents_n8n/` - n8n workflow examples for Jira ticket creation, bug triage, and scheduled triage.
 - `Chapter_06_FlakyTCFinder/` - a flaky-test-case finder agent workflow and its supporting image.
-- `Chapter_07_PythonProgramming/` - Python learning examples covering Python 3.15 basics, virtual environments, syntax, literals and operators, control flow, lambda expressions, lists, tuples, sets, dictionaries, functions, scopes, decorators, and object-oriented programming (classes, constructors, instance variables, encapsulation, inheritance, polymorphism, abstraction, and exception handling).
+- `Chapter_07_PythonProgramming/` - Python learning examples covering Python 3.15 basics, virtual environments, syntax, literals and operators, control flow, lambda expressions, lists, tuples, sets, dictionaries, functions, scopes, decorators, and object-oriented programming (classes, constructors, instance variables, encapsulation, inheritance, polymorphism, abstraction, static and non-static methods, and exception handling).
 
 Some chapters contain standalone applications, scripts, generated reports, or workflow exports. Those projects may have their own setup requirements.
 

@@ -10,9 +10,14 @@ class AITB:
     def display(self):
         print("Hi,", self.name, "you are in ", AITB.courseName)
 
+    @staticmethod
+    def course_label():
+        return f"Course: {AITB.courseName}"
+
 
 s1 = AITB("Priya")
 s2 = AITB("Lucky")
 
 s1.display()
 s2.display()
+print(AITB.course_label())
